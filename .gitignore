@@ -1,0 +1,38 @@
+# Maven build output
+target/
+*.class
+*.jar
+*.war
+
+# IDE configuration
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Angular and Node.js
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
