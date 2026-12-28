@@ -38,6 +38,11 @@ project follows Semantic Versioning.
 - Immutable simulation configuration using a Java Record.
 - Validation of employee count, arrival rate, service time, and simulation duration.
 - Thirteen unit tests covering configuration boundaries and value equality.
+- Event types for customer arrivals and service completions.
+- Immutable simulation event model using a Java Record.
+- Deterministic event ordering by timestamp, event type, and sequence number.
+- Event validation and employee assignment constraints.
+- Fifteen unit tests covering event types, validation, and priority ordering.
 
 ### Verified
 
@@ -50,6 +55,9 @@ project follows Semantic Versioning.
 - Incremental compilation and clean build verified with Java 21.
 - All forty-two unit tests pass successfully.
 - Simulation configuration constraints and boundary values verified.
+- All fifty-seven unit tests pass successfully.
+- Deterministic event ordering verified using Java PriorityQueue.
+- Service completion priority over simultaneous customer arrivals verified.
 
 ### Planned
 
