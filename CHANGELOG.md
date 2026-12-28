@@ -43,6 +43,10 @@ project follows Semantic Versioning.
 - Deterministic event ordering by timestamp, event type, and sequence number.
 - Event validation and employee assignment constraints.
 - Fifteen unit tests covering event types, validation, and priority ordering.
+- FIFO customer queue implemented using Java ArrayDeque.
+- Encapsulated queue operations for customer insertion, retrieval, and removal.
+- Duplicate customer detection based on unique customer identifiers.
+- Ten unit tests covering FIFO behavior, queue operations, and input validation.
 
 ### Verified
 
@@ -58,6 +62,9 @@ project follows Semantic Versioning.
 - All fifty-seven unit tests pass successfully.
 - Deterministic event ordering verified using Java PriorityQueue.
 - Service completion priority over simultaneous customer arrivals verified.
+- All sixty-seven unit tests pass successfully.
+- FIFO customer ordering and queue reuse verified.
+- Duplicate customer identifiers and null inputs are correctly rejected.
 
 ### Planned
 
