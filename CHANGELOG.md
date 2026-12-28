@@ -26,11 +26,17 @@ project follows Semantic Versioning.
 - Project README and development roadmap.
 - MIT License.
 - Git ignore configuration.
+- Customer domain model with encapsulated state and timestamps.
+- Validated customer lifecycle transitions.
+- Customer waiting, service, and total time calculations.
+- Thirteen unit tests covering customer behavior and validation.
 
 ### Verified
 
 - Successful Java compilation.
 - Successful execution of the initial JUnit test.
+- All fourteen unit tests pass successfully.
+- Java 21 compilation and bytecode compatibility verified.
 
 ### Planned
 
