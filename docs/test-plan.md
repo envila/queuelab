@@ -48,6 +48,12 @@ through the frontend application.
 
 ## 4. Domain Test Cases
 
+### Customer Status
+
+| ID | Test case |
+|---|---|
+| CST-001 | All customer status values are defined |
+
 ### Customer
 
 | ID | Test case |
@@ -62,6 +68,15 @@ through the frontend application.
 | CUS-008 | Service time is calculated correctly |
 | CUS-009 | Total customer time is calculated correctly |
 | CUS-010 | Invalid timestamps are rejected |
+| CUS-011 | Invalid customer identifiers are rejected |
+| CUS-012 | Negative arrival times are rejected |
+| CUS-013 | Unknown time measurements return null |
+
+### Employee Status
+
+| ID | Test case |
+|---|---|
+| EST-001 | All employee status values are defined |
 
 ### Employee
 
@@ -75,6 +90,55 @@ through the frontend application.
 | EMP-006 | Employee becomes available after service |
 | EMP-007 | Completed customer count is updated |
 | EMP-008 | Ongoing busy intervals are included |
+| EMP-009 | Invalid employee identifiers are rejected |
+| EMP-010 | Null customers are rejected |
+| EMP-011 | Service before customer arrival is rejected |
+| EMP-012 | Service completion before start is rejected |
+| EMP-013 | Customers already in service cannot be assigned |
+| EMP-014 | Invalid busy time queries are rejected |
+
+### Simulation Configuration
+
+| ID | Test case |
+|---|---|
+| CFG-001 | Valid configuration is accepted |
+| CFG-002 | Minimum supported values are accepted |
+| CFG-003 | Maximum supported values are accepted |
+| CFG-004 | Employee count below minimum is rejected |
+| CFG-005 | Employee count above maximum is rejected |
+| CFG-006 | Arrival rate below minimum is rejected |
+| CFG-007 | Arrival rate above maximum is rejected |
+| CFG-008 | Service time below minimum is rejected |
+| CFG-009 | Service time above maximum is rejected |
+| CFG-010 | Non-positive simulation duration is rejected |
+| CFG-011 | Simulation duration above maximum is rejected |
+| CFG-012 | Identical configurations are equal |
+| CFG-013 | Different configurations are unequal |
+
+### Event Type
+
+| ID | Test case |
+|---|---|
+| ETP-001 | All supported event types are defined |
+
+### Simulation Event
+
+| ID | Test case |
+|---|---|
+| EVT-001 | Customer arrival event can be created |
+| EVT-002 | Service completion event can be created |
+| EVT-003 | Negative timestamps are rejected |
+| EVT-004 | Null event types are rejected |
+| EVT-005 | Invalid customer identifiers are rejected |
+| EVT-006 | Negative sequence numbers are rejected |
+| EVT-007 | Arrival events cannot have assigned employees |
+| EVT-008 | Completion events require an employee |
+| EVT-009 | Invalid employee identifiers are rejected |
+| EVT-010 | Events are ordered chronologically |
+| EVT-011 | Completion takes priority over simultaneous arrival |
+| EVT-012 | Sequence numbers resolve ordering ties |
+| EVT-013 | PriorityQueue extracts events in deterministic order |
+| EVT-014 | Identical events are equal |
 
 ### Customer Queue
 
@@ -84,9 +148,16 @@ through the frontend application.
 | QUE-002 | Customers can be enqueued |
 | QUE-003 | Customers are dequeued in FIFO order |
 | QUE-004 | Peek does not remove a customer |
-| QUE-005 | Empty queue returns null on dequeue |
-| QUE-006 | Null customers are rejected |
+| QUE-005 | Queue size is updated correctly |
+| QUE-006 | Empty queue returns null on dequeue |
 | QUE-007 | Duplicate customers are rejected |
+| QUE-008 | Null customers are rejected |
+| QUE-009 | Different customer objects with the same ID are rejected |
+| QUE-010 | Queue can be reused after becoming empty |
+
+The queue test identifiers reflect the implemented test suite.
+The original empty-dequeue and null-input cases were retained
+and renumbered to QUE-006 and QUE-008 respectively.
 
 ## 5. Simulation Reference Scenarios
 
@@ -254,3 +325,43 @@ and confirms that the automated testing infrastructure
 is operational.
 
 Business logic tests will be added progressively.
+
+## 17. Current Test Baseline
+
+Date: 2026-12-28
+
+Version: 0.1.0-SNAPSHOT
+
+| Test class | Passed | Failed | Errors | Skipped |
+|---|---:|---:|---:|---:|
+| CustomerStatusTest | 1 | 0 | 0 | 0 |
+| CustomerTest | 13 | 0 | 0 | 0 |
+| EmployeeStatusTest | 1 | 0 | 0 | 0 |
+| EmployeeTest | 14 | 0 | 0 | 0 |
+| SimulationConfigTest | 13 | 0 | 0 | 0 |
+| EventTypeTest | 1 | 0 | 0 | 0 |
+| SimulationEventTest | 14 | 0 | 0 | 0 |
+| CustomerQueueTest | 10 | 0 | 0 | 0 |
+| **Total** | **67** | **0** | **0** | **0** |
+
+### Verified Build
+
+- Java release: 21
+- Build command: `mvn -f backend/pom.xml clean verify`
+- Build result: SUCCESS
+- Build duration: 4.346 seconds
+- Production source files: 8
+- Test source files: 8
+
+### Remaining Validation
+
+- Simulation metrics and mathematical accuracy.
+- Immutable simulation results.
+- Complete simulation engine behavior.
+- Reference scenario execution.
+- Engine invariant verification.
+- Code coverage measurement with JaCoCo.
+- API, database, and frontend integration testing.
+
+Passing all implemented unit tests does not establish
+complete simulation correctness or full code coverage.
