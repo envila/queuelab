@@ -35,6 +35,9 @@ project follows Semantic Versioning.
 - Employee busy time accumulation and completed customer tracking.
 - Support for ongoing services at the simulation horizon.
 - Fifteen unit tests covering employee states, behavior, and validation.
+- Immutable simulation configuration using a Java Record.
+- Validation of employee count, arrival rate, service time, and simulation duration.
+- Thirteen unit tests covering configuration boundaries and value equality.
 
 ### Verified
 
@@ -45,6 +48,8 @@ project follows Semantic Versioning.
 - All twenty-nine unit tests pass successfully.
 - Customer and employee state coordination verified.
 - Incremental compilation and clean build verified with Java 21.
+- All forty-two unit tests pass successfully.
+- Simulation configuration constraints and boundary values verified.
 
 ### Planned
 
