@@ -30,6 +30,11 @@ project follows Semantic Versioning.
 - Validated customer lifecycle transitions.
 - Customer waiting, service, and total time calculations.
 - Thirteen unit tests covering customer behavior and validation.
+- Employee domain model and availability states.
+- Customer assignment and service completion workflows.
+- Employee busy time accumulation and completed customer tracking.
+- Support for ongoing services at the simulation horizon.
+- Fifteen unit tests covering employee states, behavior, and validation.
 
 ### Verified
 
@@ -37,6 +42,9 @@ project follows Semantic Versioning.
 - Successful execution of the initial JUnit test.
 - All fourteen unit tests pass successfully.
 - Java 21 compilation and bytecode compatibility verified.
+- All twenty-nine unit tests pass successfully.
+- Customer and employee state coordination verified.
+- Incremental compilation and clean build verified with Java 21.
 
 ### Planned
 
