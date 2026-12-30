@@ -47,6 +47,11 @@ project follows Semantic Versioning.
 - Encapsulated queue operations for customer insertion, retrieval, and removal.
 - Duplicate customer detection based on unique customer identifiers.
 - Ten unit tests covering FIFO behavior, queue operations, and input validation.
+- Simulation metrics accumulator for all eight performance indicators.
+- Waiting time calculations with decimal precision.
+- Employee utilization and hourly throughput calculations.
+- Defensive validation of metric inputs and service counters.
+- Twenty unit tests covering mathematical accuracy and boundary conditions.
 
 ### Verified
 
@@ -65,6 +70,9 @@ project follows Semantic Versioning.
 - All sixty-seven unit tests pass successfully.
 - FIFO customer ordering and queue reuse verified.
 - Duplicate customer identifiers and null inputs are correctly rejected.
+- All eighty-seven unit tests pass successfully.
+- All eight performance indicators verified independently.
+- Invalid metric operations are rejected without corrupting accumulated data.
 
 ### Planned
 

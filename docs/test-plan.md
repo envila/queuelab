@@ -159,6 +159,31 @@ The queue test identifiers reflect the implemented test suite.
 The original empty-dequeue and null-input cases were retained
 and renumbered to QUE-006 and QUE-008 respectively.
 
+### Simulation Metrics
+
+| ID | Test case |
+|---|---|
+| MET-001 | Metrics start with empty counters |
+| MET-002 | Customer arrivals are recorded |
+| MET-003 | Started services are recorded |
+| MET-004 | Completed services are recorded |
+| MET-005 | Average waiting time is calculated correctly |
+| MET-006 | Maximum waiting time is tracked |
+| MET-007 | Decimal waiting time precision is preserved |
+| MET-008 | Waiting times are null without started services |
+| MET-009 | Immediate service produces zero waiting time |
+| MET-010 | Maximum queue length is tracked |
+| MET-011 | Pending customers are calculated correctly |
+| MET-012 | Employee utilization is calculated correctly |
+| MET-013 | Utilization supports zero and full capacity |
+| MET-014 | Hourly throughput is calculated correctly |
+| MET-015 | Throughput is zero without completed services |
+| MET-016 | Negative waiting times are rejected |
+| MET-017 | Started services cannot exceed arrivals |
+| MET-018 | Completed services cannot exceed started services |
+| MET-019 | Negative queue lengths are rejected |
+| MET-020 | Invalid calculation parameters are rejected |
+
 ## 5. Simulation Reference Scenarios
 
 | ID | Scenario |
@@ -328,7 +353,7 @@ Business logic tests will be added progressively.
 
 ## 17. Current Test Baseline
 
-Date: 2026-12-28
+Date: 2026-12-30
 
 Version: 0.1.0-SNAPSHOT
 
@@ -342,20 +367,21 @@ Version: 0.1.0-SNAPSHOT
 | EventTypeTest | 1 | 0 | 0 | 0 |
 | SimulationEventTest | 14 | 0 | 0 | 0 |
 | CustomerQueueTest | 10 | 0 | 0 | 0 |
-| **Total** | **67** | **0** | **0** | **0** |
+| SimulationMetricsTest | 20 | 0 | 0 | 0 |
+| **Total** | **87** | **0** | **0** | **0** |
 
 ### Verified Build
 
 - Java release: 21
 - Build command: `mvn -f backend/pom.xml clean verify`
 - Build result: SUCCESS
-- Build duration: 4.346 seconds
-- Production source files: 8
-- Test source files: 8
+- Build duration: 4.211 seconds
+- Production source files: 9
+- Test source files: 9
 
 ### Remaining Validation
 
-- Simulation metrics and mathematical accuracy.
+- Integrated simulation metrics and reference result accuracy.
 - Immutable simulation results.
 - Complete simulation engine behavior.
 - Reference scenario execution.
