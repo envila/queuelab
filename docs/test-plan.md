@@ -184,6 +184,28 @@ and renumbered to QUE-006 and QUE-008 respectively.
 | MET-019 | Negative queue lengths are rejected |
 | MET-020 | Invalid calculation parameters are rejected |
 
+### Simulation Result
+
+| ID | Test case |
+|---|---|
+| RES-001 | Valid simulation results can be created |
+| RES-002 | Identical results have equal values and hash codes |
+| RES-003 | Different results are not equal |
+| RES-004 | Null configurations are rejected |
+| RES-005 | Negative customer counters are rejected |
+| RES-006 | Completions cannot exceed arrivals |
+| RES-007 | Inconsistent pending customer counts are rejected |
+| RES-008 | Unknown waiting time metrics are accepted |
+| RES-009 | Partially unknown waiting time metrics are rejected |
+| RES-010 | Negative waiting times are rejected |
+| RES-011 | Average waiting time cannot exceed maximum waiting time |
+| RES-012 | Completed services require waiting time metrics |
+| RES-013 | Employee utilization boundaries are validated |
+| RES-014 | Invalid maximum queue lengths are rejected |
+| RES-015 | Negative throughput is rejected |
+| RES-016 | NaN and infinite metric values are rejected |
+| RES-017 | Waiting times are accepted without completed services |
+
 ## 5. Simulation Reference Scenarios
 
 | ID | Scenario |
@@ -368,16 +390,17 @@ Version: 0.1.0-SNAPSHOT
 | SimulationEventTest | 14 | 0 | 0 | 0 |
 | CustomerQueueTest | 10 | 0 | 0 | 0 |
 | SimulationMetricsTest | 20 | 0 | 0 | 0 |
-| **Total** | **87** | **0** | **0** | **0** |
+| SimulationResultTest | 17 | 0 | 0 | 0 |
+| **Total** | **104** | **0** | **0** | **0** |
 
 ### Verified Build
 
 - Java release: 21
 - Build command: `mvn -f backend/pom.xml clean verify`
 - Build result: SUCCESS
-- Build duration: 4.211 seconds
-- Production source files: 9
-- Test source files: 9
+- Build duration: 4.336 seconds
+- Production source files: 10
+- Test source files: 10
 
 ### Remaining Validation
 

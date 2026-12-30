@@ -52,6 +52,10 @@ project follows Semantic Versioning.
 - Employee utilization and hourly throughput calculations.
 - Defensive validation of metric inputs and service counters.
 - Twenty unit tests covering mathematical accuracy and boundary conditions.
+- Immutable simulation result model using a Java Record.
+- Final simulation configuration and all eight performance indicators.
+- Defensive validation of result consistency and numerical values.
+- Seventeen unit tests covering result integrity and value equality.
 
 ### Verified
 
@@ -73,6 +77,10 @@ project follows Semantic Versioning.
 - All eighty-seven unit tests pass successfully.
 - All eight performance indicators verified independently.
 - Invalid metric operations are rejected without corrupting accumulated data.
+- All one hundred and four unit tests pass successfully.
+- Simulation result consistency and boundary conditions verified.
+- Waiting time metrics correctly distinguish unknown and zero values.
+- Non-finite numerical values are correctly rejected.
 
 ### Planned
 
