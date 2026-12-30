@@ -442,13 +442,16 @@ Version: 0.1.0-SNAPSHOT
 - Maximum configuration with 2,400 customer arrivals.
 - Deterministic and independent sequential executions.
 - Core invariant checks across 36 configurations.
+- JaCoCo coverage measurement and uncovered code analysis.
+- Initial line coverage objective achieved: 96.48%.
+- Initial branch coverage objective achieved: 89.79%.
+- Coverage baseline documented in code-coverage.md.
 
 ### Remaining Validation
 
 - Full engine-level validation of simultaneous service
   completions (QL-006), deferred to v0.2.0.
 - Final integrated validation of the deterministic core.
-- Code coverage measurement with JaCoCo.
 - Command-line interface validation.
 - Clean checkout reproducibility verification.
 - API, database, and frontend integration testing.

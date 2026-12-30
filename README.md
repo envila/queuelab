@@ -86,6 +86,7 @@ performance indicators:
 - Java 21
 - Maven
 - JUnit 5
+- JaCoCo
 - Git and GitHub
 
 ### Planned
@@ -98,7 +99,6 @@ performance indicators:
 - Flyway
 - Docker
 - GitHub Actions
-- JaCoCo
 - Testcontainers
 
 ## Architecture
@@ -222,6 +222,9 @@ Latest verified development baseline: December 30, 2026.
 | Simulation engine tests | 15 |
 | Configurations checked by the invariant test | 36 |
 | Maximum validated customer arrivals | 2,400 |
+| Line coverage | 96.48% |
+| Branch coverage | 89.79% |
+| Method coverage | 100% |
 
 The test suite covers domain state transitions,
 input validation, event ordering, FIFO queue behavior,
@@ -242,7 +245,7 @@ test cases and remaining validation requirements.
   between concurrent executions.
 - Full engine-level validation of multiple simultaneous
   service completions remains pending.
-- Code coverage has not yet been measured.
+- Coverage is measured, but not all defensive branches are exercised.
 - A dedicated command-line interface is not yet available.
 - REST API, persistence, and web visualization
   are not yet implemented.
@@ -264,6 +267,7 @@ test cases and remaining validation requirements.
 - [Software Architecture](docs/architecture.md)
 - [Simulation Model](docs/simulation-model.md)
 - [Test Plan](docs/test-plan.md)
+- [Code Coverage](docs/code-coverage.md)
 - [REST API Contract](docs/api.md)
 - [Database Design](docs/database.md)
 - [Architecture Decision Records](docs/decisions/)

@@ -10,6 +10,9 @@ project follows Semantic Versioning.
 
 ### Added
 
+- JaCoCo coverage measurement and HTML, CSV, and XML reports.
+- Dedicated code coverage documentation.
+
 - Deterministic discrete-event simulation engine.
 - Virtual clock and priority-based event processing.
 - Fixed-rate customer arrival scheduling without cumulative rounding.
@@ -67,6 +70,12 @@ project follows Semantic Versioning.
 - Seventeen unit tests covering result integrity and value equality.
 
 ### Verified
+
+- Line coverage: 96.48%.
+- Branch coverage: 89.79%.
+- Instruction coverage: 96.14%.
+- Method coverage: 100%.
+- Initial line and branch coverage objectives achieved.
 
 - Reference scenario QL-001 reproduced successfully using JShell.
 - All eight reference performance indicators matched expected values.
