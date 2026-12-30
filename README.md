@@ -33,24 +33,30 @@ in retail operations, customer service, and team management.
 
 **Current development version: 0.1.0-SNAPSHOT**
 
-The project is currently in its initial development stage.
+QueueLab currently provides a functional deterministic
+discrete-event simulation engine implemented in Java 21.
 
-The Java development environment, Maven configuration,
-domain package structure, and automated testing
-infrastructure are operational.
+The simulation core supports configurable staffing levels,
+fixed customer arrival rates, fixed service durations,
+FIFO queue management, and eight performance indicators.
 
-The simulation engine and user interface are not yet
-implemented.
+The core is independent of external frameworks and databases.
 
-## Planned Features
+The reference simulation scenario has been successfully
+validated against manually calculated expected results.
 
-- [ ] Configurable customer arrival rates.
-- [ ] Configurable employee staffing levels.
-- [ ] Discrete-event simulation engine.
-- [ ] FIFO customer queue management.
+The REST API, database persistence, and interactive web
+dashboard are planned for subsequent development milestones.
+
+## Features and Development Status
+
+- [x] Configurable customer arrival rates.
+- [x] Configurable employee staffing levels.
+- [x] Discrete-event simulation engine.
+- [x] FIFO customer queue management.
 - [ ] Variable arrival and service durations.
 - [ ] Alternative queue strategies.
-- [ ] Performance metric calculation.
+- [x] Performance metric calculation.
 - [ ] Interactive simulation visualization.
 - [ ] Scenario comparison.
 - [ ] Simulation persistence.
@@ -59,18 +65,18 @@ implemented.
 
 ## Performance Metrics
 
-QueueLab is designed to calculate eight key
+QueueLab calculates eight key
 performance indicators:
 
 | Metric | Description |
 |---|---|
 | Total customers | Customers arriving during the simulation |
 | Customers served | Completed service operations |
-| Average waiting time | Mean waiting time before service |
-| Maximum waiting time | Longest observed waiting time |
+| Average waiting time | Mean waiting time among customers who started service |
+| Maximum waiting time | Longest waiting time among customers who started service |
 | Employee utilization | Percentage of available staff time used |
 | Maximum queue length | Highest number of waiting customers |
-| Pending customers | Customers not served before simulation ends |
+| Pending customers | Customers waiting or still in service at the simulation horizon |
 | Throughput | Completed services per simulated hour |
 
 ## Technology Stack
@@ -147,8 +153,99 @@ mvn -f backend/pom.xml test
 mvn -f backend/pom.xml clean verify
 ```
 
-The current development version does not yet provide
-an executable simulation interface.
+### Run a Reference Simulation
+
+The simulation engine can be executed directly using JShell.
+
+```bash
+jshell --class-path backend/target/classes
+```
+
+Enter the following Java commands:
+
+```java
+import io.github.envila.queuelab.core.engine.SimulationEngine;
+import io.github.envila.queuelab.core.model.SimulationConfig;
+
+var config = new SimulationConfig(
+    1,
+    30,
+    180_000L,
+    600_000L
+);
+
+var result = new SimulationEngine().run(config);
+
+System.out.println(result);
+```
+
+Use `/exit` to leave JShell.
+
+The configuration represents:
+
+- One employee.
+- Thirty customer arrivals per hour.
+- Three minutes per service.
+- Ten minutes of simulated operation.
+
+The simulation core uses milliseconds internally.
+This reference scenario uses a shorter duration than
+the planned public interface minimum of fifteen minutes.
+
+## Reference Simulation Results
+
+The QL-001 reference scenario has been validated
+against independently calculated expected results.
+
+| Metric | Expected | Actual |
+|---|---:|---:|
+| Total customers | 5 | 5 |
+| Customers served | 3 | 3 |
+| Average waiting time | 1.5 min | 1.5 min |
+| Maximum waiting time | 3 min | 3 min |
+| Employee utilization | 100% | 100% |
+| Maximum queue length | 2 | 2 |
+| Pending customers | 2 | 2 |
+| Throughput | 18 customers/hour | 18 customers/hour |
+
+## Automated Testing
+
+Latest verified development baseline: December 30, 2026.
+
+| Validation | Result |
+|---|---:|
+| Automated tests | 119 |
+| Passed | 119 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Simulation engine tests | 15 |
+| Configurations checked by the invariant test | 36 |
+| Maximum validated customer arrivals | 2,400 |
+
+The test suite covers domain state transitions,
+input validation, event ordering, FIFO queue behavior,
+performance indicators, simulation boundaries,
+determinism, and independent sequential executions.
+
+The latest clean Maven verification completed
+successfully using Java 21.
+
+See the [Test Plan](docs/test-plan.md) for detailed
+test cases and remaining validation requirements.
+
+## Current Limitations
+
+- Customer arrivals and service durations are deterministic.
+- Only a single shared FIFO queue is supported.
+- Simulation engine instances must not be shared
+  between concurrent executions.
+- Full engine-level validation of multiple simultaneous
+  service completions remains pending.
+- Code coverage has not yet been measured.
+- A dedicated command-line interface is not yet available.
+- REST API, persistence, and web visualization
+  are not yet implemented.
 
 ## Development Roadmap
 

@@ -10,6 +10,15 @@ project follows Semantic Versioning.
 
 ### Added
 
+- Deterministic discrete-event simulation engine.
+- Virtual clock and priority-based event processing.
+- Fixed-rate customer arrival scheduling without cumulative rounding.
+- FIFO customer dispatch and deterministic employee assignment.
+- Service completion processing and simulation horizon enforcement.
+- Integrated calculation of all eight performance indicators.
+- Independent sequential simulation execution.
+- Fifteen automated simulation engine tests.
+
 - Initial Java 21 and Maven project configuration.
 - JUnit 5 automated testing infrastructure.
 - Simulation core package structure.
@@ -58,6 +67,14 @@ project follows Semantic Versioning.
 - Seventeen unit tests covering result integrity and value equality.
 
 ### Verified
+
+- Reference scenario QL-001 reproduced successfully using JShell.
+- All eight reference performance indicators matched expected values.
+- Maximum configuration validated with 2,400 customer arrivals.
+- Core invariants verified across 36 simulation configurations.
+- Exact arrival boundary verified for fractional arrival intervals.
+- All 119 automated tests passed using Java 21.
+- Clean Maven verification completed successfully in 4.510 seconds.
 
 - Successful Java compilation.
 - Successful execution of the initial JUnit test.

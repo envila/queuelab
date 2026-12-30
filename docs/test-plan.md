@@ -206,6 +206,35 @@ and renumbered to QUE-006 and QUE-008 respectively.
 | RES-016 | NaN and infinite metric values are rejected |
 | RES-017 | Waiting times are accepted without completed services |
 
+### Simulation Engine
+
+| ID | Test | Status |
+| --- | --- | --- |
+| QL-001 | Reference simulation scenario | Passed |
+| QL-002 | Sufficient employee capacity | Passed |
+| QL-003 | Balanced arrival and service capacity | Passed |
+| QL-004 | Completion exactly at the horizon | Passed |
+| QL-005 | Arrival exclusion at the horizon | Passed |
+| QL-006 | Multiple simultaneous service completions | Deferred |
+| QL-007 | Partial busy time for unfinished services | Passed |
+| QL-008 | Deterministic simulation results | Passed |
+| QL-009 | Null configuration rejection | Passed |
+| QL-010 | Maximum simulation configuration | Passed |
+| QL-011 | Fractional arrival intervals | Passed |
+| QL-011B | Exact arrival boundary | Passed |
+| QL-012 | Independent sequential executions | Passed |
+| ENG-011 | Minimum simulation duration | Passed |
+| ENG-012 | No new service at the horizon | Passed |
+| ENG-013 | Invariants across 36 configurations | Passed |
+
+QL-006 is deferred to the variable simulation milestone.
+Regular arrivals and fixed service durations do not naturally
+produce multiple simultaneous service completions in the
+current model. Event comparator tests cover event ordering,
+but full engine-level validation remains pending.
+
+The engine test suite contains 15 automated test methods.
+
 ## 5. Simulation Reference Scenarios
 
 | ID | Scenario |
@@ -391,25 +420,37 @@ Version: 0.1.0-SNAPSHOT
 | CustomerQueueTest | 10 | 0 | 0 | 0 |
 | SimulationMetricsTest | 20 | 0 | 0 | 0 |
 | SimulationResultTest | 17 | 0 | 0 | 0 |
-| **Total** | **104** | **0** | **0** | **0** |
+| SimulationEngineTest | 15 | 0 | 0 | 0 |
+| **Total** | **119** | **0** | **0** | **0** |
 
 ### Verified Build
 
 - Java release: 21
 - Build command: `mvn -f backend/pom.xml clean verify`
 - Build result: SUCCESS
-- Build duration: 4.336 seconds
-- Production source files: 10
-- Test source files: 10
+- Build duration: 4.510 seconds
+- Production source files: 11
+- Test source files: 11
+
+### Completed Validation
+
+- Integrated calculation of all eight performance indicators.
+- Immutable simulation results and structural validation.
+- Deterministic simulation engine execution.
+- Reference scenario QL-001 verified manually and automatically.
+- Simulation horizon and arrival boundary verification.
+- Maximum configuration with 2,400 customer arrivals.
+- Deterministic and independent sequential executions.
+- Core invariant checks across 36 configurations.
 
 ### Remaining Validation
 
-- Integrated simulation metrics and reference result accuracy.
-- Immutable simulation results.
-- Complete simulation engine behavior.
-- Reference scenario execution.
-- Engine invariant verification.
+- Full engine-level validation of simultaneous service
+  completions (QL-006), deferred to v0.2.0.
+- Final integrated validation of the deterministic core.
 - Code coverage measurement with JaCoCo.
+- Command-line interface validation.
+- Clean checkout reproducibility verification.
 - API, database, and frontend integration testing.
 
 Passing all implemented unit tests does not establish
