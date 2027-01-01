@@ -2,24 +2,35 @@
 
 ## Baseline
 
-- Date: 2026-12-30
+- Date: 2027-01-01
 - Development version: 0.1.0-SNAPSHOT
 - Java: 21
 - JaCoCo: 0.8.13
+- Automated tests: 135
+- Production classes: 12
 
 ## Coverage Summary
 
 | Metric | Covered | Total | Coverage |
 |---|---:|---:|---:|
-| Instructions | 1518 | 1579 | 96.14% |
-| Lines | 356 | 369 | 96.48% |
-| Branches | 211 | 235 | 89.79% |
-| Methods | 68 | 68 | 100.00% |
-| Classes | 11 | 11 | 100.00% |
+| Instructions | 1929 | 2004 | 96.26% |
+| Lines | 460 | 477 | 96.44% |
+| Branches | 242 | 267 | 90.64% |
+| Methods | 76 | 77 | 98.70% |
+| Classes | 12 | 12 | 100.00% |
+
+## Coverage by Scope
+
+| Metric | Simulation Core | CLI | Application |
+|---|---:|---:|---:|
+| Instructions | 96.14% | 96.71% | 96.26% |
+| Lines | 96.48% | 96.30% | 96.44% |
+| Branches | 89.79% | 96.88% | 90.64% |
+| Methods | 100.00% | 88.89% | 98.70% |
 
 ## Coverage Objectives
 
-| Metric | Target | Actual | Status |
+| Metric | Target | Actual (Core) | Status |
 |---|---:|---:|---|
 | Line coverage | 90% | 96.48% | Achieved |
 | Branch coverage | 80% | 89.79% | Achieved |
@@ -38,31 +49,40 @@
 | SimulationEvent | 100.00% | 100.00% |
 | CustomerQueue | 100.00% | 100.00% |
 | SimulationMetrics | 100.00% | 100.00% |
+| QueueLabCli | 96.30% | 96.88% |
 | SimulationEngine | 91.67% | 72.41% |
 
 N/A indicates that no branches are counted.
 
 ## Uncovered Code Analysis
 
-The latest report contains 13 uncovered lines, all in SimulationEngine.
+The current report contains 17 uncovered lines:
 
-An earlier source-level inspection identified defensive checks for invalid events, timestamps, employee state, and simulation horizon violations.
+- SimulationEngine: 13 lines.
+- QueueLabCli: 4 lines.
 
-Both supported event types are exercised by the automated tests.
+The engine contains defensive checks for invalid events,
+timestamps, employee state, and horizon violations.
 
-Coverage figures are based on the latest clean Maven verification.
+Three uncovered CLI lines belong to the main entry point,
+which has been exercised through manual JAR execution.
+
+The remaining uncovered CLI line returns N/A when a waiting
+time is unavailable. This is a defensive fallback that cannot
+be reached through the current valid simulation configuration.
 
 ## Engineering Decision
 
-Defensive checks are retained to protect future
-simulation engine extensions.
+Defensive checks are retained for future extensions.
 
-Private methods will not be exposed solely to
-increase coverage. Reflection-based tests will
-not be introduced for artificial coverage gains.
+Private methods will not be exposed solely to increase
+coverage. Reflection-based tests will not be introduced
+for artificial coverage gains.
 
-Coverage objectives are currently advisory rather
-than mandatory build thresholds.
+Coverage objectives remain advisory.
+
+Core and application-wide coverage are reported separately
+to preserve meaningful comparisons as the project grows.
 
 ## Generate Coverage Reports
 
@@ -82,8 +102,10 @@ Generated reports are excluded from version control.
 
 Code coverage does not establish complete correctness.
 
+Manual JAR executions are not included in the automated
+JaCoCo report.
+
 Full engine-level validation of simultaneous service
 completions remains deferred to v0.2.0.
 
-Coverage must be reassessed when variable simulation
-parameters and additional queue strategies are introduced.
+Coverage reproducibility must be confirmed from a clean clone.

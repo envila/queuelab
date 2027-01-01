@@ -10,6 +10,14 @@ project follows Semantic Versioning.
 
 ### Added
 
+- Interactive command-line application with validated input.
+- Executable JAR with a configured application entry point.
+- Display of all eight simulation performance metrics.
+- Support for consecutive independent simulations.
+- Graceful termination when input is exhausted.
+- Sixteen automated CLI tests.
+
+
 - JaCoCo coverage measurement and HTML, CSV, and XML reports.
 - Dedicated code coverage documentation.
 
@@ -70,6 +78,17 @@ project follows Semantic Versioning.
 - Seventeen unit tests covering result integrity and value equality.
 
 ### Verified
+
+- All 135 automated tests passed with no failures,
+  errors, or skipped tests.
+- Executable JAR validated using four manual scenarios.
+- Normal and congested scenarios matched expected metrics.
+- Invalid input recovery and consecutive simulations verified.
+- Application-wide line coverage: 96.44%.
+- Application-wide branch coverage: 90.64%.
+- Application-wide instruction coverage: 96.26%.
+- Application-wide method coverage: 98.70%.
+
 
 - Line coverage: 96.48%.
 - Branch coverage: 89.79%.

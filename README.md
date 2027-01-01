@@ -153,6 +153,38 @@ mvn -f backend/pom.xml test
 mvn -f backend/pom.xml clean verify
 ```
 
+### Run the Interactive Application
+
+Build the executable JAR:
+
+```bash
+mvn -f backend/pom.xml clean verify
+```
+
+Launch QueueLab:
+
+```bash
+java -jar backend/target/queuelab-0.1.0-SNAPSHOT.jar
+```
+
+The application prompts for:
+
+- Number of employees (1-20).
+- Customer arrivals per hour (1-300).
+- Service duration in minutes (0.5-30).
+- Simulation duration in minutes (15-480).
+
+Use a decimal point for fractional service durations.
+
+QueueLab validates input, displays all eight performance
+metrics, and allows consecutive independent simulations.
+
+Example automated input:
+
+```bash
+printf '2\n30\n2\n60\nn\n' | java -jar backend/target/queuelab-0.1.0-SNAPSHOT.jar
+```
+
 ### Run a Reference Simulation
 
 The simulation engine can be executed directly using JShell.
@@ -214,17 +246,17 @@ Latest verified development baseline: December 30, 2026.
 
 | Validation | Result |
 |---|---:|
-| Automated tests | 119 |
-| Passed | 119 |
+| Automated tests | 135 |
+| Passed | 135 |
 | Failures | 0 |
 | Errors | 0 |
 | Skipped | 0 |
 | Simulation engine tests | 15 |
 | Configurations checked by the invariant test | 36 |
 | Maximum validated customer arrivals | 2,400 |
-| Line coverage | 96.48% |
-| Branch coverage | 89.79% |
-| Method coverage | 100% |
+| Line coverage | 96.44% |
+| Branch coverage | 90.64% |
+| Method coverage | 98.70% |
 
 The test suite covers domain state transitions,
 input validation, event ordering, FIFO queue behavior,
@@ -237,6 +269,9 @@ successfully using Java 21.
 See the [Test Plan](docs/test-plan.md) for detailed
 test cases and remaining validation requirements.
 
+The simulation core retains its previous coverage baseline.
+The application-wide figures include the interactive CLI.
+
 ## Current Limitations
 
 - Customer arrivals and service durations are deterministic.
@@ -246,7 +281,7 @@ test cases and remaining validation requirements.
 - Full engine-level validation of multiple simultaneous
   service completions remains pending.
 - Coverage is measured, but not all defensive branches are exercised.
-- A dedicated command-line interface is not yet available.
+- The current user interface is command-line only.
 - REST API, persistence, and web visualization
   are not yet implemented.
 

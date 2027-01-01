@@ -19,7 +19,7 @@ The testing strategy aims to ensure:
 |---|---|---|
 | JUnit 5 | Unit and integration testing | Configured |
 | Maven Surefire | Automated test execution | Configured |
-| JaCoCo | Code coverage analysis | Planned |
+| JaCoCo | Code coverage analysis | Implemented |
 | MockMvc | REST API testing | Planned |
 | Testcontainers | Database integration testing | Planned |
 | GitHub Actions | Continuous integration | Planned |
@@ -402,7 +402,7 @@ is operational.
 
 Business logic tests will be added progressively.
 
-## 17. Current Test Baseline
+## 17. Simulation Core Baseline (2026-12-30)
 
 Date: 2026-12-30
 
@@ -452,9 +452,56 @@ Version: 0.1.0-SNAPSHOT
 - Full engine-level validation of simultaneous service
   completions (QL-006), deferred to v0.2.0.
 - Final integrated validation of the deterministic core.
-- Command-line interface validation.
+- Command-line interface validation (completed on 2027-01-01; see Section 19).
 - Clean checkout reproducibility verification.
 - API, database, and frontend integration testing.
 
 Passing all implemented unit tests does not establish
 complete simulation correctness or full code coverage.
+
+
+## 18. CLI Test Cases
+
+| ID | Test Case | Status |
+|---|---|---|
+| CLI-001 | Application header | Passed |
+| CLI-002 | All eight reference scenario metrics | Passed |
+| CLI-003 | Non-numeric integer input | Passed |
+| CLI-004 | Invalid employee count | Passed |
+| CLI-005 | Invalid arrival rate | Passed |
+| CLI-006 | Decimal service duration | Passed |
+| CLI-007 | Invalid service duration | Passed |
+| CLI-008 | Non-finite service duration | Passed |
+| CLI-009 | Invalid simulation duration | Passed |
+| CLI-010 | Invalid confirmation | Passed |
+| CLI-011 | Consecutive independent simulations | Passed |
+| CLI-012 | Uppercase confirmation | Passed |
+| CLI-013 | Empty input | Passed |
+| CLI-014 | Incomplete configuration | Passed |
+| CLI-015 | End of input after simulation | Passed |
+| CLI-016 | Congested scenario metrics | Passed |
+
+## 19. Current Test Baseline (2027-01-01)
+
+| Component | Tests | Failures | Errors | Skipped |
+|---|---:|---:|---:|---:|
+| Simulation Core | 119 | 0 | 0 | 0 |
+| QueueLab CLI | 16 | 0 | 0 | 0 |
+| **Total** | **135** | **0** | **0** | **0** |
+
+### Executable JAR Validation
+
+| ID | Scenario | Status |
+|---|---|---|
+| MAN-CLI-001 | Normal reference scenario QL-002 | Passed |
+| MAN-CLI-002 | Congested scenario | Passed |
+| MAN-CLI-003 | Invalid input recovery | Passed |
+| MAN-CLI-004 | Consecutive independent simulations | Passed |
+
+### Remaining Validation
+
+- Reproduce the build from a clean repository clone.
+- Confirm coverage reproducibility.
+- Complete v0.1.0 release acceptance.
+- Validate simultaneous service completions in v0.2.0.
+- Implement future API, database, and frontend tests.
