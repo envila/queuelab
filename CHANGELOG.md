@@ -8,7 +8,34 @@ project follows Semantic Versioning.
 
 ## [Unreleased]
 
-No changes recorded yet.
+### Added
+
+- Seeded exponential interarrival time generator.
+- Seeded uniform service duration generator.
+- Configurable service variation between 0 and 50 percent.
+- Independent random state management.
+- Twenty-one automated generator tests.
+- ADR-009 documenting random time generation.
+
+### Changed
+
+- Development version advanced to 0.2.0-SNAPSHOT.
+
+### Verified
+
+- All 156 automated tests passed.
+- Zero failures, errors, or skipped tests.
+- Both time generators achieved 100% line, branch,
+  instruction, and method coverage.
+- Clean Maven verification completed in 5.143 seconds.
+
+### Pending
+
+- Integration of time generators with the simulation engine.
+- Variable simulation configuration.
+- Seed derivation and customer-level service assignment.
+- Simulation event history.
+- Command-line support for variable simulations.
 
 ## [0.1.0] - 2027-01-01
 

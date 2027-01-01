@@ -528,3 +528,58 @@ Maven installation, and local dependency cache.
 
 Final verification of the release-version artifact
 is performed before publishing the Git tag.
+
+
+## 21. Random Time Generator Validation
+
+Date: 2027-01-01.
+
+Development version: 0.2.0-SNAPSHOT.
+
+### Arrival Time Generator
+
+| Test ID | Description | Status |
+|---|---|---|
+| ARR-001 | Arrival rate below minimum | Passed |
+| ARR-002 | Arrival rate above maximum | Passed |
+| ARR-003 | Boundary arrival rates | Passed |
+| ARR-004 | Positive generated intervals | Passed |
+| ARR-005 | Same seed reproducibility | Passed |
+| ARR-006 | Different seed sequences | Passed |
+| ARR-007 | Interval variability | Passed |
+| ARR-008 | Statistical mean within 2% | Passed |
+| ARR-009 | Independent generator state | Passed |
+
+### Service Time Generator
+
+| Test ID | Description | Status |
+|---|---|---|
+| SRV-001 | Mean below minimum | Passed |
+| SRV-002 | Mean above maximum | Passed |
+| SRV-003 | Negative variation | Passed |
+| SRV-004 | Variation above maximum | Passed |
+| SRV-005 | Boundary values | Passed |
+| SRV-006 | Constant service at zero variation | Passed |
+| SRV-007 | Generated duration bounds | Passed |
+| SRV-008 | Same seed reproducibility | Passed |
+| SRV-009 | Different seed sequences | Passed |
+| SRV-010 | Service duration variability | Passed |
+| SRV-011 | Statistical mean within 1% | Passed |
+| SRV-012 | Independent arrival and service states | Passed |
+
+### Current Development Baseline
+
+| Component | Tests | Failures | Errors | Skipped |
+|---|---:|---:|---:|---:|
+| v0.1.0 baseline | 135 | 0 | 0 | 0 |
+| Arrival generator | 9 | 0 | 0 | 0 |
+| Service generator | 12 | 0 | 0 | 0 |
+| Total | 156 | 0 | 0 | 0 |
+
+Both generators achieved 100% instruction, line,
+branch, and method coverage.
+
+Clean build duration: 5.143 seconds.
+
+Engine integration and end-to-end variable simulation
+validation remain pending.
