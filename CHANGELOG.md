@@ -29,6 +29,11 @@ project follows Semantic Versioning.
 - Six supported history event types.
 - Twenty automated history model tests.
 - ADR-010: Simulation Event History.
+- Chronological simulation history recorder.
+- Automatic consecutive history sequence numbers.
+- Simulation lifecycle and horizon validation.
+- Immutable and independent history snapshots.
+- Twenty-four automated recorder tests.
 - ADR-009 documenting random time generation.
 
 ### Changed
@@ -37,12 +42,14 @@ project follows Semantic Versioning.
 
 ### Verified
 
-- All 196 automated tests passed.
+- All 220 automated tests passed.
+- History recorder coverage: 100% across all metrics.
+- Clean Maven verification: 6.139 seconds.
 - Seed 42 reference simulation reproduced successfully.
-- Global instruction coverage: 96.71%.
-- Global branch coverage: 91.99%.
-- Global line coverage: 96.85%.
-- Global method coverage: 98.82%.
+- Global instruction coverage: 96.91%.
+- Global branch coverage: 92.48%.
+- Global line coverage: 97.05%.
+- Global method coverage: 98.94%.
 - Zero failures, errors, or skipped tests.
 - Both time generators achieved 100% line, branch,
   instruction, and method coverage.

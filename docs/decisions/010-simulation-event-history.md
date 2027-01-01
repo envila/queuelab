@@ -29,6 +29,7 @@ The model consists of:
 
 - SimulationHistoryEventType.
 - SimulationHistoryEvent.
+- SimulationHistoryRecorder.
 
 History events are immutable records containing:
 
@@ -62,8 +63,25 @@ Simulation start must occur at timestamp zero.
 The history sequence is independent of the internal
 event calendar sequence.
 
-The future history recorder must preserve actual
-processing order, including events sharing a timestamp.
+The history recorder preserves actual processing
+order, including events sharing a timestamp.
+
+The recorder uses an ArrayList and belongs to a single
+simulation run.
+
+Sequence numbers are assigned automatically using the
+current history size.
+
+The recorder enforces a single start and finish,
+non-decreasing timestamps, and simulation boundaries.
+
+Only service completions are accepted at the configured
+horizon before the simulation end event.
+
+History snapshots are returned through List.copyOf.
+
+The recorder is not designed for concurrent access.
+Invalid recording operations leave the history unchanged.
 
 ## Alternatives Considered
 
@@ -101,17 +119,23 @@ Negative:
 
 - History event types: 1 automated test.
 - History event model: 19 automated tests.
-- Full application: 196 passing automated tests.
+- History recorder: 24 automated tests.
+- Full application: 220 passing automated tests.
+- History recorder instruction coverage: 100%.
+- History recorder branch coverage: 100%.
+- History recorder line coverage: 100%.
+- History recorder method coverage: 100%.
 - History model line coverage: 100%.
 - History model branch coverage: 97.06%.
 
 ## Implementation Status
 
-The immutable history event model is implemented.
+The immutable history event model and chronological
+history recorder are implemented and validated.
 
-The history recorder, chronological validation,
-engine integration, result exposure, temporal metrics,
-and frontend replay remain pending.
+Engine integration, customer lifecycle consistency,
+result exposure, temporal metrics, and frontend replay
+remain pending.
 
 Resource limits must be evaluated before exposing
 unbounded history through a public API.

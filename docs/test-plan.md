@@ -769,3 +769,81 @@ Development version: 0.2.0-SNAPSHOT.
 - History immutability and reproducibility.
 - Replay consistency with aggregate metrics.
 - History resource limits.
+
+
+## 25. Simulation History Recorder Validation
+
+Date: 2027-01-01.
+
+Development version: 0.2.0-SNAPSHOT.
+
+| Test ID | Description | Status |
+|---|---|---|
+| REC-001 | Non-positive duration rejection | Passed |
+| REC-002 | Initial empty history | Passed |
+| REC-003 | Simulation start | Passed |
+| REC-004 | Duplicate start rejection | Passed |
+| REC-005 | Recording before start rejection | Passed |
+| REC-006 | Finish before start rejection | Passed |
+| REC-007 | Customer arrival recording | Passed |
+| REC-008 | Customer queue recording | Passed |
+| REC-009 | Service start recording | Passed |
+| REC-010 | Service completion recording | Passed |
+| REC-011 | Consecutive sequence numbers | Passed |
+| REC-012 | Simultaneous event ordering | Passed |
+| REC-013 | Chronological order validation | Passed |
+| REC-014 | Horizon overflow rejection | Passed |
+| REC-015 | Completion at horizon | Passed |
+| REC-016 | Non-completion rejection at horizon | Passed |
+| REC-017 | Manual start event rejection | Passed |
+| REC-018 | Manual end event rejection | Passed |
+| REC-019 | Finish at configured horizon | Passed |
+| REC-020 | Duplicate finish rejection | Passed |
+| REC-021 | Recording after finish rejection | Passed |
+| REC-022 | Immutable event list | Passed |
+| REC-023 | Independent history snapshots | Passed |
+| REC-024 | State preservation after invalid events | Passed |
+
+### Test Baseline
+
+- Previous baseline: 196 tests.
+- History recorder: 24 tests.
+- Total: 220 tests.
+- Failures: 0.
+- Errors: 0.
+- Skipped: 0.
+- Production classes: 18.
+- Test classes: 19.
+- Clean Maven verification: 6.139 seconds.
+
+### History Recorder Coverage
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| Instructions | 157 | 157 | 100% |
+| Branches | 22 | 22 | 100% |
+| Lines | 39 | 39 | 100% |
+| Methods | 9 | 9 | 100% |
+
+### Global Code Coverage
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| Instruction | 2511 | 2591 | 96.91% |
+| Branch | 332 | 359 | 92.48% |
+| Line | 592 | 610 | 97.05% |
+| Method | 93 | 94 | 98.94% |
+
+
+### Remaining Validation
+
+- Integration with the simulation engine.
+- History consistency with customer and employee lifecycles.
+- Reproducible histories in both simulation modes.
+- Replay consistency with aggregate metrics.
+- Temporal metric derivation.
+- History memory and resource limits.
+
+The recorder validates chronological and structural
+consistency. It does not independently validate the
+complete business lifecycle of each customer.
