@@ -107,8 +107,18 @@ and defaults to deterministic mode.
 Variable mode accepts zero service variation.
 Deterministic mode requires zero service variation.
 
-Integration with SimulationEngine and the command-line
-application remains pending.
+SimulationEngine integration is implemented and validated.
+
+Two generator seeds are derived from the configured seed
+using SplittableRandom.nextLong().
+
+Service durations are generated at customer arrival and
+stored temporarily by customer ID until service begins.
+
+The first customer arrives at simulation time zero in
+both simulation modes.
+
+Command-line integration and event history remain pending.
 
 ## Verification
 
@@ -116,5 +126,6 @@ application remains pending.
 - Service generator: 12 automated tests.
 - Both generators: 100% JaCoCo line and branch coverage.
 - Variable configuration: 10 automated tests.
-- Full application: 166 passing automated tests.
+- Variable engine integration: 10 automated tests.
+- Full application: 176 passing automated tests.
 - No failures, errors, or skipped tests.

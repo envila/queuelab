@@ -621,3 +621,82 @@ Clean build duration: 4.946 seconds.
 
 Variable configuration is implemented and validated.
 Engine integration remains pending.
+
+
+## 23. Variable Simulation Engine Validation
+
+Date: 2027-01-01.
+
+Development version: 0.2.0-SNAPSHOT.
+
+| Test ID | Description | Status |
+|---|---|---|
+| VAR-001 | Same-seed reproducibility | Passed |
+| VAR-002 | Different-seed metric variation | Passed |
+| VAR-003 | Random state reset between runs | Passed |
+| VAR-004 | Seed 42 regression reference | Passed |
+| VAR-005 | Customer conservation across 100 seeds | Passed |
+| VAR-006 | Metric bounds across 100 seeds | Passed |
+| VAR-007 | Arrival count independent of staffing | Passed |
+| VAR-008 | Variable arrivals with fixed services | Passed |
+| VAR-009 | Minimum simulation horizon | Passed |
+| VAR-010 | Isolation between simulation modes | Passed |
+
+### Seed 42 Regression Reference
+
+Configuration:
+
+- Employees: 2.
+- Arrival rate: 30 customers per hour.
+- Mean service duration: 180000 ms.
+- Simulation duration: 3600000 ms.
+- Mode: VARIABLE.
+- Seed: 42.
+- Service variation: 30%.
+
+| Metric | Observed value |
+|---|---:|
+| Total customers | 29 |
+| Customers served | 28 |
+| Average waiting time (ms) | 73516.24137931035 |
+| Maximum waiting time (ms) | 291693 |
+| Employee utilization (%) | 73.01554166666666 |
+| Maximum queue length | 3 |
+| Pending customers | 1 |
+| Throughput (customers/hour) | 28.0 |
+
+The reference was obtained through JShell and reproduced
+with independent engine instances.
+
+This is a regression reference, not an independently
+calculated mathematical validation.
+
+### Development Test Baseline
+
+| Component | Tests |
+|---|---:|
+| v0.1.0 baseline | 135 |
+| Random time generators | 21 |
+| Variable configuration | 10 |
+| Variable engine integration | 10 |
+| Total | 176 |
+
+Failures: 0. Errors: 0. Skipped: 0.
+
+### Global Code Coverage
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| Instructions | 2206 | 2286 | 96.50% |
+| Branches | 277 | 303 | 91.42% |
+| Lines | 525 | 543 | 96.69% |
+| Methods | 82 | 83 | 98.80% |
+
+### Remaining Validation
+
+- Individual arrival and service duration equivalence
+  across staffing scenarios.
+- Independent mathematical reference validation.
+- Event history and temporal metrics.
+- Variable mode support in the command-line application.
+- Simultaneous completion scenario QL-006.

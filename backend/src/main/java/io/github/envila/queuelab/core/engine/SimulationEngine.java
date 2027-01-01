@@ -7,6 +7,9 @@ import io.github.envila.queuelab.core.model.Customer;
 import io.github.envila.queuelab.core.model.Employee;
 import io.github.envila.queuelab.core.model.SimulationConfig;
 import io.github.envila.queuelab.core.model.SimulationResult;
+import io.github.envila.queuelab.core.model.SimulationMode;
+import io.github.envila.queuelab.core.random.ArrivalTimeGenerator;
+import io.github.envila.queuelab.core.random.ServiceTimeGenerator;
 import io.github.envila.queuelab.core.queue.CustomerQueue;
 
 import java.util.ArrayList;
@@ -14,9 +17,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.SplittableRandom;
 
 /**
- * Coordinates a deterministic discrete-event simulation
+ * Coordinates a discrete-event simulation
  * of customer arrivals, waiting queues and employee services.
  *
  * Each simulation starts with an independent state.
@@ -34,6 +38,10 @@ public class SimulationEngine {
     private Map<Long, Customer> customers;
 
     private SimulationMetrics metrics;
+
+    private ArrivalTimeGenerator arrivalTimeGenerator;
+    private ServiceTimeGenerator serviceTimeGenerator;
+    private Map<Long, Long> plannedServiceTimes;
 
     private long nextCustomerId;
     private long nextEventSequence;
@@ -66,6 +74,30 @@ public class SimulationEngine {
         this.customers = new HashMap<>();
 
         this.metrics = new SimulationMetrics();
+
+        this.arrivalTimeGenerator = null;
+        this.serviceTimeGenerator = null;
+        this.plannedServiceTimes = new HashMap<>();
+
+        if (configuration.simulationMode()
+                == SimulationMode.VARIABLE) {
+
+            SplittableRandom seedGenerator =
+                new SplittableRandom(configuration.seed());
+
+            this.arrivalTimeGenerator =
+                new ArrivalTimeGenerator(
+                    configuration.arrivalRate(),
+                    seedGenerator.nextLong()
+                );
+
+            this.serviceTimeGenerator =
+                new ServiceTimeGenerator(
+                    configuration.serviceTimeMs(),
+                    configuration.serviceVariationPercent(),
+                    seedGenerator.nextLong()
+                );
+        }
 
         this.nextCustomerId = 1L;
         this.nextEventSequence = 0L;
@@ -148,17 +180,31 @@ public class SimulationEngine {
     }
 
     /**
-     * Schedules the next deterministic customer arrival.
-     * Arrival timestamps are calculated from the simulation origin
+     * Schedules the next customer arrival.
+     * Deterministic timestamps are calculated from the origin
      * to avoid cumulative rounding errors.
+     * Variable arrivals use generated interarrival intervals.
      */
     private void scheduleNextArrival() {
-        long arrivalIndex = nextCustomerId - 1L;
+        long arrivalTime;
 
-        long arrivalTime = Math.round(
-            arrivalIndex * 3_600_000.0
-                / configuration.arrivalRate()
-        );
+        if (nextCustomerId == 1L) {
+            arrivalTime = 0L;
+
+        } else if (configuration.simulationMode()
+                == SimulationMode.VARIABLE) {
+
+            arrivalTime =
+                currentTime + arrivalTimeGenerator.nextIntervalMs();
+
+        } else {
+            long arrivalIndex = nextCustomerId - 1L;
+
+            arrivalTime = Math.round(
+                arrivalIndex * 3_600_000.0
+                    / configuration.arrivalRate()
+            );
+        }
 
         if (arrivalTime >= configuration.simulationDurationMs()) {
             return;
@@ -202,6 +248,15 @@ public class SimulationEngine {
 
             throw new IllegalStateException(
                 "Customer ID is already registered."
+            );
+        }
+
+        if (configuration.simulationMode()
+                == SimulationMode.VARIABLE) {
+
+            plannedServiceTimes.put(
+                customer.getId(),
+                serviceTimeGenerator.nextServiceTimeMs()
             );
         }
 
@@ -259,8 +314,24 @@ public class SimulationEngine {
 
         metrics.recordServiceStart(customer.getWaitingTime());
 
-        long completionTime =
-            currentTime + configuration.serviceTimeMs();
+        long serviceTime = configuration.serviceTimeMs();
+
+        if (configuration.simulationMode()
+                == SimulationMode.VARIABLE) {
+
+            Long plannedTime =
+                plannedServiceTimes.remove(customer.getId());
+
+            if (plannedTime == null) {
+                throw new IllegalStateException(
+                    "Customer has no planned service duration."
+                );
+            }
+
+            serviceTime = plannedTime;
+        }
+
+        long completionTime = currentTime + serviceTime;
 
         SimulationEvent completionEvent = new SimulationEvent(
             completionTime,
@@ -386,7 +457,7 @@ public class SimulationEngine {
     }
 
     /**
-     * Executes a complete deterministic simulation.
+     * Executes a complete simulation.
      *
      * @param configuration simulation input parameters
      * @return immutable simulation result
