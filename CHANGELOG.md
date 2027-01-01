@@ -15,6 +15,11 @@ project follows Semantic Versioning.
 - Configurable service variation between 0 and 50 percent.
 - Independent random state management.
 - Twenty-one automated generator tests.
+- SimulationMode enumeration.
+- Extended simulation configuration with mode,
+  seed, and service variation.
+- Backward-compatible four-parameter constructor.
+- Ten automated variable configuration tests.
 - ADR-009 documenting random time generation.
 
 ### Changed
@@ -23,16 +28,16 @@ project follows Semantic Versioning.
 
 ### Verified
 
-- All 156 automated tests passed.
+- All 166 automated tests passed.
 - Zero failures, errors, or skipped tests.
 - Both time generators achieved 100% line, branch,
   instruction, and method coverage.
-- Clean Maven verification completed in 5.143 seconds.
+- SimulationConfig achieved 100% line and branch coverage.
+- Clean Maven verification completed in 4.946 seconds.
 
 ### Pending
 
 - Integration of time generators with the simulation engine.
-- Variable simulation configuration.
 - Seed derivation and customer-level service assignment.
 - Simulation event history.
 - Command-line support for variable simulations.

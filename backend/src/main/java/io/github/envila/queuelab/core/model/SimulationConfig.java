@@ -4,8 +4,28 @@ public record SimulationConfig(
     int employeeCount,
     int arrivalRate,
     long serviceTimeMs,
-    long simulationDurationMs
+    long simulationDurationMs,
+    SimulationMode simulationMode,
+    long seed,
+    int serviceVariationPercent
 ) {
+
+    public SimulationConfig(
+            int employeeCount,
+            int arrivalRate,
+            long serviceTimeMs,
+            long simulationDurationMs) {
+
+        this(
+            employeeCount,
+            arrivalRate,
+            serviceTimeMs,
+            simulationDurationMs,
+            SimulationMode.DETERMINISTIC,
+            0L,
+            0
+        );
+    }
 
     public SimulationConfig {
 
@@ -31,6 +51,26 @@ public record SimulationConfig(
                 || simulationDurationMs > 28_800_000L) {
             throw new IllegalArgumentException(
                 "Simulation duration must be positive and cannot exceed 8 hours."
+            );
+        }
+
+        if (simulationMode == null) {
+            throw new IllegalArgumentException(
+                "Simulation mode must not be null."
+            );
+        }
+
+        if (serviceVariationPercent < 0
+                || serviceVariationPercent > 50) {
+            throw new IllegalArgumentException(
+                "Service variation must be between 0 and 50 percent."
+            );
+        }
+
+        if (simulationMode == SimulationMode.DETERMINISTIC
+                && serviceVariationPercent != 0) {
+            throw new IllegalArgumentException(
+                "Deterministic simulations require zero service variation."
             );
         }
     }

@@ -98,13 +98,23 @@ assignment will be defined during engine integration.
 
 Both generators are implemented and independently tested.
 
-Integration with SimulationConfig, SimulationEngine,
-and the command-line application remains pending.
+SimulationConfig now supports deterministic and variable
+modes, an explicit seed, and service variation.
+
+The original four-parameter constructor remains supported
+and defaults to deterministic mode.
+
+Variable mode accepts zero service variation.
+Deterministic mode requires zero service variation.
+
+Integration with SimulationEngine and the command-line
+application remains pending.
 
 ## Verification
 
 - Arrival generator: 9 automated tests.
 - Service generator: 12 automated tests.
 - Both generators: 100% JaCoCo line and branch coverage.
-- Full application: 156 passing automated tests.
+- Variable configuration: 10 automated tests.
+- Full application: 166 passing automated tests.
 - No failures, errors, or skipped tests.

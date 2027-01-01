@@ -583,3 +583,41 @@ Clean build duration: 5.143 seconds.
 
 Engine integration and end-to-end variable simulation
 validation remain pending.
+
+
+## 22. Variable Simulation Configuration Validation
+
+Date: 2027-01-01.
+
+Development version: 0.2.0-SNAPSHOT.
+
+| Test ID | Description | Status |
+|---|---|---|
+| CFG-V001 | Legacy constructor compatibility | Passed |
+| CFG-V002 | Valid variable configuration | Passed |
+| CFG-V003 | Null simulation mode | Passed |
+| CFG-V004 | Negative service variation | Passed |
+| CFG-V005 | Variation above maximum | Passed |
+| CFG-V006 | Deterministic variation rejection | Passed |
+| CFG-V007 | Zero service variation | Passed |
+| CFG-V008 | Maximum service variation | Passed |
+| CFG-V009 | Full long seed range | Passed |
+| CFG-V010 | Configuration equality | Passed |
+
+### Current Development Baseline
+
+| Component | Tests | Failures | Errors | Skipped |
+|---|---:|---:|---:|---:|
+| v0.1.0 baseline | 135 | 0 | 0 | 0 |
+| Arrival generator | 9 | 0 | 0 | 0 |
+| Service generator | 12 | 0 | 0 | 0 |
+| Variable configuration | 10 | 0 | 0 | 0 |
+| Total | 166 | 0 | 0 | 0 |
+
+SimulationConfig achieved 100% instruction, line,
+branch, and method coverage.
+
+Clean build duration: 4.946 seconds.
+
+Variable configuration is implemented and validated.
+Engine integration remains pending.
