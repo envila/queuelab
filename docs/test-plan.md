@@ -700,3 +700,72 @@ Failures: 0. Errors: 0. Skipped: 0.
 - Event history and temporal metrics.
 - Variable mode support in the command-line application.
 - Simultaneous completion scenario QL-006.
+
+
+## 24. Simulation History Model Validation
+
+Date: 2027-01-01.
+
+Development version: 0.2.0-SNAPSHOT.
+
+| Test ID | Description | Status |
+|---|---|---|
+| HIST-001 | Supported event types | Passed |
+| HIST-002 | Simulation start | Passed |
+| HIST-003 | Customer arrival | Passed |
+| HIST-004 | Customer queued | Passed |
+| HIST-005 | Service start | Passed |
+| HIST-006 | Service completion | Passed |
+| HIST-007 | Simulation end | Passed |
+| HIST-008 | Negative timestamp rejection | Passed |
+| HIST-009 | Null event type rejection | Passed |
+| HIST-010 | Negative sequence rejection | Passed |
+| HIST-011 | Invalid customer ID rejection | Passed |
+| HIST-012 | Invalid employee ID rejection | Passed |
+| HIST-013 | Boundary event customer rejection | Passed |
+| HIST-014 | Boundary event employee rejection | Passed |
+| HIST-015 | Missing customer ID rejection | Passed |
+| HIST-016 | Customer event employee rejection | Passed |
+| HIST-017 | Service event missing customer rejection | Passed |
+| HIST-018 | Service event missing employee rejection | Passed |
+| HIST-019 | Invalid simulation start time rejection | Passed |
+| HIST-020 | Record value equality | Passed |
+
+### Test Baseline
+
+- Previous baseline: 176 tests.
+- History model: 20 tests.
+- Total: 196 tests.
+- Failures: 0.
+- Errors: 0.
+- Skipped: 0.
+- Production classes: 17.
+- Test classes: 18.
+- Clean Maven verification: 5.175 seconds.
+
+### History Model Coverage
+
+- Instructions: 100%.
+- Lines: 100%.
+- Branches: 97.06%.
+- Methods: 100%.
+
+### Global Code Coverage
+
+| Metric | Covered | Total | Coverage |
+|---|---:|---:|---:|
+| Instruction | 2354 | 2434 | 96.71% |
+| Branch | 310 | 337 | 91.99% |
+| Line | 553 | 571 | 96.85% |
+| Method | 84 | 85 | 98.82% |
+
+
+### Remaining Validation
+
+- History recorder and chronological consistency.
+- Sequence uniqueness and ordering.
+- Simulation boundary validation.
+- Engine integration in both simulation modes.
+- History immutability and reproducibility.
+- Replay consistency with aggregate metrics.
+- History resource limits.

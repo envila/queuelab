@@ -25,6 +25,10 @@ project follows Semantic Versioning.
 - Independent derived seeds for arrival and service streams.
 - Customer service durations assigned at arrival.
 - Ten automated variable engine tests.
+- Separate immutable simulation history event model.
+- Six supported history event types.
+- Twenty automated history model tests.
+- ADR-010: Simulation Event History.
 - ADR-009 documenting random time generation.
 
 ### Changed
@@ -33,12 +37,12 @@ project follows Semantic Versioning.
 
 ### Verified
 
-- All 176 automated tests passed.
+- All 196 automated tests passed.
 - Seed 42 reference simulation reproduced successfully.
-- Global instruction coverage: 96.50%.
-- Global branch coverage: 91.42%.
-- Global line coverage: 96.69%.
-- Global method coverage: 98.80%.
+- Global instruction coverage: 96.71%.
+- Global branch coverage: 91.99%.
+- Global line coverage: 96.85%.
+- Global method coverage: 98.82%.
 - Zero failures, errors, or skipped tests.
 - Both time generators achieved 100% line, branch,
   instruction, and method coverage.
