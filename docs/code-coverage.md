@@ -3,7 +3,7 @@
 ## Baseline
 
 - Date: 2027-01-01
-- Development version: 0.1.0-SNAPSHOT
+- Release baseline: v0.1.0
 - Java: 21
 - JaCoCo: 0.8.13
 - Automated tests: 135
@@ -108,4 +108,10 @@ JaCoCo report.
 Full engine-level validation of simultaneous service
 completions remains deferred to v0.2.0.
 
-Coverage reproducibility must be confirmed from a clean clone.
+Coverage reproducibility was confirmed on 2027-01-01.
+
+The original working copy and an independent repository
+clone produced identical JaCoCo CSV reports.
+
+Both builds used the same local Java and Maven environment.
+Cross-environment verification through CI remains planned.

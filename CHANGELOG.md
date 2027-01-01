@@ -8,6 +8,10 @@ project follows Semantic Versioning.
 
 ## [Unreleased]
 
+No changes recorded yet.
+
+## [0.1.0] - 2027-01-01
+
 ### Added
 
 - Interactive command-line application with validated input.
@@ -79,6 +83,12 @@ project follows Semantic Versioning.
 
 ### Verified
 
+- Clean repository clone built successfully using Java 21.
+- All 135 automated tests passed in the independent clone.
+- JaCoCo CSV reports reproduced without differences.
+- Executable JAR reproduced the reference scenario QL-002.
+- Coverage reproducibility incident QL-DEV-011 closed.
+
 - All 135 automated tests passed with no failures,
   errors, or skipped tests.
 - Executable JAR validated using four manual scenarios.
@@ -127,13 +137,12 @@ project follows Semantic Versioning.
 - Waiting time metrics correctly distinguish unknown and zero values.
 - Non-finite numerical values are correctly rejected.
 
-### Planned
 
-- Customer and employee domain models.
-- Simulation configuration validation.
-- FIFO customer queue.
-- Event scheduling and ordering.
-- Performance metric calculation.
-- Deterministic simulation engine.
+### Known Limitations
 
-The first official release will be v0.1.0.
+- Deterministic customer arrivals and service durations.
+- Single FIFO queue strategy.
+- Command-line interface only.
+- No REST API or database persistence.
+- Integrated simultaneous service completion testing
+  is deferred to v0.2.0.

@@ -7,7 +7,7 @@
 ![Maven](https://img.shields.io/badge/Build-Maven-blue)
 ![JUnit](https://img.shields.io/badge/Testing-JUnit%205-green)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Status](https://img.shields.io/badge/Release-v0.1.0-green)
 
 A discrete-event simulation tool designed to help retail
 managers understand customer queues, evaluate staffing
@@ -31,7 +31,7 @@ in retail operations, customer service, and team management.
 
 ## Project Status
 
-**Current development version: 0.1.0-SNAPSHOT**
+**Current release: v0.1.0 — Simulation Core**
 
 QueueLab currently provides a functional deterministic
 discrete-event simulation engine implemented in Java 21.
@@ -57,6 +57,8 @@ dashboard are planned for subsequent development milestones.
 - [ ] Variable arrival and service durations.
 - [ ] Alternative queue strategies.
 - [x] Performance metric calculation.
+- [x] Interactive command-line application.
+- [x] Executable Java archive (JAR).
 - [ ] Interactive simulation visualization.
 - [ ] Scenario comparison.
 - [ ] Simulation persistence.
@@ -153,6 +155,18 @@ mvn -f backend/pom.xml test
 mvn -f backend/pom.xml clean verify
 ```
 
+### Download QueueLab
+
+The executable JAR is distributed through
+[GitHub Releases](https://github.com/envila/queuelab/releases).
+
+Java 21 is required. Maven is only needed when building
+the application from source.
+
+Run the downloaded file:
+
+    java -jar queuelab-0.1.0.jar
+
 ### Run the Interactive Application
 
 Build the executable JAR:
@@ -164,7 +178,7 @@ mvn -f backend/pom.xml clean verify
 Launch QueueLab:
 
 ```bash
-java -jar backend/target/queuelab-0.1.0-SNAPSHOT.jar
+java -jar backend/target/queuelab-0.1.0.jar
 ```
 
 The application prompts for:
@@ -182,7 +196,7 @@ metrics, and allows consecutive independent simulations.
 Example automated input:
 
 ```bash
-printf '2\n30\n2\n60\nn\n' | java -jar backend/target/queuelab-0.1.0-SNAPSHOT.jar
+printf '2\n30\n2\n60\nn\n' | java -jar backend/target/queuelab-0.1.0.jar
 ```
 
 ### Run a Reference Simulation
@@ -289,7 +303,7 @@ The application-wide figures include the interactive CLI.
 
 | Version | Milestone | Status |
 |---|---|---|
-| v0.1.0 | Deterministic simulation core | In progress |
+| v0.1.0 | Deterministic simulation core | Completed |
 | v0.2.0 | Variable simulation parameters | Planned |
 | v0.3.0 | Multiple queue strategies | Planned |
 | v0.4.0 | REST API and database persistence | Planned |

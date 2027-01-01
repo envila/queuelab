@@ -481,7 +481,7 @@ complete simulation correctness or full code coverage.
 | CLI-015 | End of input after simulation | Passed |
 | CLI-016 | Congested scenario metrics | Passed |
 
-## 19. Current Test Baseline (2027-01-01)
+## 19. Release Test Baseline (2027-01-01)
 
 | Component | Tests | Failures | Errors | Skipped |
 |---|---:|---:|---:|---:|
@@ -500,8 +500,31 @@ complete simulation correctness or full code coverage.
 
 ### Remaining Validation
 
-- Reproduce the build from a clean repository clone.
-- Confirm coverage reproducibility.
 - Complete v0.1.0 release acceptance.
 - Validate simultaneous service completions in v0.2.0.
 - Implement future API, database, and frontend tests.
+
+
+## 20. Independent Repository Validation
+
+- Date: 2027-01-01.
+- Validated commit: 5f66c51.
+- Java version: 21.
+- Production classes: 12.
+- Test classes: 12.
+- Automated tests: 135.
+- Failures: 0.
+- Errors: 0.
+- Skipped: 0.
+- Build result: SUCCESS.
+- Build duration: 5.309 seconds.
+- JaCoCo CSV comparison: identical.
+- Executable JAR reference scenario: passed.
+- Original and cloned working trees: clean.
+- QL-DEV-011: resolved in the current environment.
+
+The independent clone used the same Java installation,
+Maven installation, and local dependency cache.
+
+Final verification of the release-version artifact
+is performed before publishing the Git tag.
