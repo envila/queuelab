@@ -3,6 +3,7 @@
 
 ### Retail Queue Simulator & Staffing Analysis
 
+[![CI](https://github.com/envila/queuelab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/envila/queuelab/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Maven](https://img.shields.io/badge/Build-Maven-blue)
 ![JUnit](https://img.shields.io/badge/Testing-JUnit%205-green)
@@ -90,6 +91,7 @@ performance indicators:
 - JUnit 5
 - JaCoCo
 - Git and GitHub
+- GitHub Actions
 
 ### Planned
 
@@ -100,7 +102,6 @@ performance indicators:
 - Spring Data JPA
 - Flyway
 - Docker
-- GitHub Actions
 - Testcontainers
 
 ## Architecture
